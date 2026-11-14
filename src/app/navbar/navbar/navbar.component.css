@@ -69,24 +69,26 @@ nav .left {
 
 .box .t h3 {
   font-size: 26px;
-  font-weight: 600;
-  color: black;
+  font-weight: 500;
+  color: rgb(85, 82, 82);
 }
 
 .cont .right {
   display: flex;
-  justify-content: start;
+  justify-content: center;
   align-items: center;
   padding: 0 15px;
-  gap: 150px;
   width: 100%;
   height: auto;
   border: 1px solid rgb(224, 224, 224);
 }
 .right input {
-  width: 150%;
+  width: 120%;
   height: 40px;
+  transition: 0.2s;
 }
-.right .btn {
-  width: 80px;
+
+.right input:hover, .right input:focus{
+  width: 140%;
 }
+

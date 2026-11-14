@@ -1,0 +1,78 @@
+<div class="container my-5">
+  <div class="form-card">
+    <div class="form-header">
+      <h3>Add Department</h3>
+      <p>Enter department information and assign its resources.</p>
+    </div>
+
+    <div class="form-body">
+      <div class="form-group">
+        <label for="department">Department Name</label>
+        <input
+          type="text"
+          pInputText
+          id="department"
+          placeholder="Enter department name"
+          [(ngModel)]="department.name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="manager">Manager Name</label>
+        <input
+          type="text"
+          pInputText
+          id="manager"
+          placeholder="Enter manager name"
+          [(ngModel)]="department.manager"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="employees">Employees Number</label>
+        <input
+          type="number"
+          pInputText
+          id="employees"
+          placeholder="Enter employees number"
+          [(ngModel)]="department.employees"
+        />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="start">Start</label>
+          <select class="form-select" id="start" [(ngModel)]="department.start">
+            @for (item of months; track $index) {
+              <option [value]="item">{{ item }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="end">End</label>
+          <select class="form-select" id="end" [(ngModel)]="department.end">
+            @for (item of months; track $index) {
+              <option [value]="item">{{ item }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group color-group">
+        <label>Department Color</label>
+        <p-colorPicker [(ngModel)]="department.color"></p-colorPicker>
+      </div>
+
+      <button
+        class="btn btn-outline-primary"
+        (click)="
+          closeDialog();
+          openSnackBar('The department has been added successfully.', 'okay')
+        "
+      >
+        Add Department
+      </button>
+    </div>
+  </div>
+</div>

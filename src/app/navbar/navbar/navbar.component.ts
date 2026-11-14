@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { InputTextModule } from 'primeng/inputtext';
@@ -26,6 +26,7 @@ export class NavbarComponent {
   totalEmployees = 0;
   totalDepartments = 0;
   totalSubDepartments = 0;
+  Input_Value = '';
 
   ngOnInit(): void {
     this.serivce.getData().subscribe({
@@ -35,7 +36,6 @@ export class NavbarComponent {
         const company = data[0];
 
         this.totalEmployees = company.data.employees;
-        /* console.log(this.totalEmployees); */
 
         const departments = company.children;
         this.totalDepartments = departments.length;
@@ -74,4 +74,11 @@ export class NavbarComponent {
       total: 0,
     },
   ];
+
+  @Output() searchEvent = new EventEmitter<string>();
+
+  Search(value: string) {
+    this.searchEvent.emit(value);
+    /* console.log(value); */
+  }
 }

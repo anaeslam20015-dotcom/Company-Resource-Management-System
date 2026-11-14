@@ -1,8 +1,8 @@
 <div class="cont">
   <div class="top m-2">
-    <h4>
+    <h2>
       <i class="pi pi-user mx-1"></i> Componay Structure & Employees Allocation
-    </h4>
+    </h2>
   </div>
   <nav>
     <div class="left">
@@ -22,11 +22,13 @@
         <p-inputIcon styleClass="pi pi-search" />
         <input
           type="text"
+          id="IS"
           pInputText
           placeholder="Search department or employee..."
+          (input)="Search($any($event.target).value)"
         />
       </p-iconField>
-      <button class="btn btn-outline-primary">Filter</button>
+      <!-- <button class="btn btn-outline-primary">Filter</button> -->
     </div>
   </nav>
 </div>

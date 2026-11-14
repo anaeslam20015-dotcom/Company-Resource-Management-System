@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { TreeTableModule } from 'primeng/treetable';
 import { ServiceService } from '../../../service/service.service';
 
@@ -13,6 +13,8 @@ export class ChartComponent {
   constructor(private dataService: ServiceService) {}
 
   companyData: any[] = [];
+  copyData: any[] = [];
+  @Input() receivedValue = '';
 
   months: string[] = [
     'Apr 2025',
@@ -27,13 +29,27 @@ export class ChartComponent {
   ];
 
   ngOnInit(): void {
-    this.dataService.getData().subscribe({
+    /* this.dataService.getData().subscribe({
       next: (data: any) => {
-        this.companyData = data;
-        /* console.log(this.companyData); */
+        this.copyData = data;
+        this.companyData = this.dataService.filterData(
+          this.copyData,
+          this.receivedValue,
+        );
+        /* console.log(this.companyData);
       },
       error: (error) => {
         console.log('errorMessage', error.message);
+      },
+    }); */
+
+    this.dataService.treeData$.subscribe({
+      next: (data) => {
+        this.copyData = data;
+        this.companyData = this.dataService.filterData(
+          this.copyData,
+          this.receivedValue,
+        );
       },
     });
   }
@@ -51,5 +67,12 @@ export class ChartComponent {
       return end - start + 1;
     }
     return 1;
+  }
+
+  ngOnChanges() {
+    this.companyData = this.dataService.filterData(
+      this.copyData,
+      this.receivedValue,
+    );
   }
 }

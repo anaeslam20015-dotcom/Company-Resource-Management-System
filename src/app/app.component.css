@@ -1,7 +1,7 @@
 .box {
   display: flex;
   align-items: stretch;
-  gap: 15px;
+  gap: 8px;
   width: 100%;
 }
 
@@ -12,7 +12,7 @@
 }
 
 .structure {
-  flex: 0 0 35%;
+  flex: 0 0 38%;
 }
 
 .gantt {

@@ -1,12 +1,12 @@
 <nav class="m-2">
-  <app-navbar></app-navbar>
+  <app-navbar (searchEvent)="receiveValue($event)"></app-navbar>
 </nav>
-<div class="box m-2 h-100">
+<div class="box m-2">
   <div class="table-wrapper structure">
-    <app-tree-table></app-tree-table>
+    <app-tree-table [receivedValue]="inputValue"></app-tree-table>
   </div>
 
   <div class="table-wrapper gantt">
-    <app-chart></app-chart>
+    <app-chart [receivedValue]="inputValue"></app-chart>
   </div>
 </div>
