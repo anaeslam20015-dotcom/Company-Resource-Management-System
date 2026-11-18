@@ -70,6 +70,7 @@
           closeDialog();
           openSnackBar('The department has been added successfully.', 'okay')
         "
+        [disabled]="!vaild()"
       >
         Add Department
       </button>

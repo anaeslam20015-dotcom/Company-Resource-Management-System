@@ -1,10 +1,15 @@
 import { Component } from '@angular/core';
 import { InputTextModule } from 'primeng/inputtext';
 import { TreeSelectModule } from 'primeng/treeselect';
-import { FormsModule } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { ColorPickerModule } from 'primeng/colorpicker';
 import {
-  MatDialog,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
@@ -21,6 +26,7 @@ import { MatButtonModule } from '@angular/material/button';
     ColorPickerModule,
     MatDialogModule,
     MatButtonModule,
+    ReactiveFormsModule,
   ],
   templateUrl: './add.component.html',
   styleUrl: './add.component.css',
@@ -34,7 +40,7 @@ export class AddComponent {
   department = {
     name: '',
     manager: '',
-    employees: 0,
+    employees: 1,
     start: '',
     end: '',
     color: '',
@@ -51,6 +57,20 @@ export class AddComponent {
     'Nov 2025',
     'Dec 2025',
   ];
+
+  vaild(): boolean {
+    if (
+      this.department.name === '' ||
+      this.department.manager === '' ||
+      this.department.employees === 0 ||
+      this.department.start === '' ||
+      this.department.end === '' ||
+      this.department.color === ''
+    ) {
+      return false;
+    }
+    return true;
+  }
 
   closeDialog() {
     this.dialog.close(this.department);

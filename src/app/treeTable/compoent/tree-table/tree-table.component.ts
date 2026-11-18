@@ -1,11 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { TreeTableModule } from 'primeng/treetable';
 import { ServiceService } from '../../../service/service.service';
-import {
-  MatDialog,
-  MatDialogModule,
-  MatDialogRef,
-} from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { AddComponent } from '../../../add/add/add.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatButtonModule } from '@angular/material/button';

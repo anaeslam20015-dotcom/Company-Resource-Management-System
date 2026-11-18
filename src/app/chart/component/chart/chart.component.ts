@@ -29,20 +29,6 @@ export class ChartComponent {
   ];
 
   ngOnInit(): void {
-    /* this.dataService.getData().subscribe({
-      next: (data: any) => {
-        this.copyData = data;
-        this.companyData = this.dataService.filterData(
-          this.copyData,
-          this.receivedValue,
-        );
-        /* console.log(this.companyData);
-      },
-      error: (error) => {
-        console.log('errorMessage', error.message);
-      },
-    }); */
-
     this.dataService.treeData$.subscribe({
       next: (data) => {
         this.copyData = data;

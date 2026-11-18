@@ -7,10 +7,7 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root',
 })
 export class ServiceService {
-  constructor(
-    private http: HttpClient,
-    /* private treeDataSubject: BehaviorSubject<TreeNode[]>, */
-  ) {}
+  constructor(private http: HttpClient) {}
   treeDataSubject = new BehaviorSubject<TreeNode[]>([]);
   treeData$ = this.treeDataSubject.asObservable();
   Url = 'assets/Company_Data.json';

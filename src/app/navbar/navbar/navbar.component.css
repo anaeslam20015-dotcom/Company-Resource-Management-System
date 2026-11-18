@@ -63,6 +63,7 @@ nav .left {
 .box .t p {
   margin: 0 0 8px;
   font-size: 17px;
+  font-weight: 500;
   color: rgb(157, 156, 156);
   text-transform: capitalize;
 }
