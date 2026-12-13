@@ -1,5 +1,7 @@
 # Company Resource Management System
 
+Live demo: https://company-resource-management-system.vercel.app
+
 An Angular 17 app that shows a company's departments as an expandable tree table, next to a timeline chart that follows the selected department. Built to practise hierarchical data, recursive operations and shared state between sibling components.
 
 ## Features
