@@ -1,27 +1,32 @@
-# Project9
+# Company Resource Management System
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+An Angular 17 app that shows a company's departments as an expandable tree table, next to a timeline chart that follows the selected department. Built to practise hierarchical data, recursive operations and shared state between sibling components.
 
-## Development server
+## Features
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Expandable department tree with managers and nested sub-departments
+- Recursive search and filtering by department or manager, with automatic expansion of matches
+- Add a sub-department through a validated dialog form
+- Delete a department and its children
+- A month-by-month timeline chart that stays synchronized with the selected node
 
-## Code scaffolding
+## Tech stack
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Angular 17 with standalone components
+- PrimeNG TreeTable, Angular Material dialogs and snackbar, Bootstrap
+- An RxJS BehaviorSubject service holding the shared state between the tree and the chart
+- HttpClient loading the dataset from a local JSON file
 
-## Build
+## Getting started
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+npm install
+npm start
 
-## Running unit tests
+The app runs at http://localhost:4200.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## What I would improve next
 
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+- Persist changes to a real backend instead of losing them on refresh
+- Replace any types with interfaces for departments and tree nodes
+- Real unit tests for the filter, add and delete logic
+- Edit an existing department, not only add and delete
